@@ -91,9 +91,7 @@ def to_markdown(t: Triage, top: int = 10) -> str:
             if f.fix:
                 lines.append(f"- **Fix:** {md(f.fix[:400])}")
             if f.explanation:
-                lines.append(
-                    f"- **AI explanation** _(does not affect score)_: {md(f.explanation)}"
-                )
+                lines.append(f"- **AI explanation** _(does not affect score)_: {md(f.explanation)}")
             lines += ["", "</details>", ""]
         if len(t.active) > top:
             lines += [f"_...and {len(t.active) - top} lower-risk findings in the JSON report._", ""]

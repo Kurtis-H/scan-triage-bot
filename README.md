@@ -10,7 +10,7 @@ Feed it reports from OWASP ZAP, Trivy and any SARIF tool (Semgrep, Bandit, CodeQ
 $ scan-triage examples/ --suppressions examples/triage-suppressions.toml
 
 12 findings to review (from 17 raw results across 5 reports) · 2 suppressed · 1 false positive dropped
-🟧 4 high · 🟨 4 medium · 🟦 4 low
+4 high · 4 medium · 4 low
 
 | # | Score | Severity | Finding                                  | Where              | Tools           |
 |---|-------|----------|------------------------------------------|--------------------|-----------------|

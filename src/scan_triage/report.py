@@ -9,14 +9,6 @@ from dataclasses import dataclass, field
 from scan_triage.models import Finding, Severity
 from scan_triage.suppress import Suppression
 
-SEV_ICON = {
-    Severity.CRITICAL: "🟥",
-    Severity.HIGH: "🟧",
-    Severity.MEDIUM: "🟨",
-    Severity.LOW: "🟦",
-    Severity.INFO: "⬜",
-}
-
 
 @dataclass
 class Triage:
@@ -56,21 +48,21 @@ def _where(f: Finding) -> str:
 def to_markdown(t: Triage, top: int = 10) -> str:
     counts = Counter(f.severity for f in t.active)
     sev_line = " · ".join(
-        f"{SEV_ICON[s]} {counts[s]} {s.label}" for s in sorted(Severity, reverse=True) if counts[s]
+        f"{counts[s]} {s.label}" for s in sorted(Severity, reverse=True) if counts[s]
     )
     lines = [
-        "## 🛡️ Security scan triage",
+        "## Security scan triage",
         "",
         f"**{len(t.active)} findings to review** (from {t.raw_count} raw results across "
         f"{_n(len(t.reports), 'report')}) · {len(t.suppressed)} suppressed · "
         f"{_n(t.false_positives, 'false positive')} dropped",
         "",
-        sev_line or "No active findings. 🎉",
+        sev_line or "No active findings.",
         "",
     ]
 
     if t.expired:
-        lines += ["### ⚠️ Expired suppressions (these findings are back)", ""]
+        lines += ["### Expired suppressions (these findings are back)", ""]
         lines += [
             f"- `{md(s.label)}` expired {s.expires.isoformat()}: {md(s.reason)}" for s in t.expired
         ]
@@ -85,7 +77,7 @@ def to_markdown(t: Triage, top: int = 10) -> str:
         ]
         for i, f in enumerate(t.active[:top], 1):
             lines.append(
-                f"| {i} | **{f.score}** | {SEV_ICON[f.severity]} {f.severity.label} | "
+                f"| {i} | **{f.score}** | {f.severity.label} | "
                 f"{md(f.title)} | {_where(f)} | {', '.join(f.tools)} |"
             )
         lines.append("")
@@ -99,9 +91,7 @@ def to_markdown(t: Triage, top: int = 10) -> str:
             if f.fix:
                 lines.append(f"- **Fix:** {md(f.fix[:400])}")
             if f.explanation:
-                lines.append(
-                    f"- **🤖 AI explanation** _(does not affect score)_: {md(f.explanation)}"
-                )
+                lines.append(f"- **AI explanation** _(does not affect score)_: {md(f.explanation)}")
             lines += ["", "</details>", ""]
         if len(t.active) > top:
             lines += [f"_...and {len(t.active) - top} lower-risk findings in the JSON report._", ""]
@@ -111,7 +101,7 @@ def to_markdown(t: Triage, top: int = 10) -> str:
         lines += [f"- {md(f.title)} ({_where(f)}): {md(f.suppressed_by)}" for f in t.suppressed]
         lines += ["", "</details>", ""]
     if t.unused:
-        lines += ["### 🧹 Unused suppressions (safe to delete)", ""]
+        lines += ["### Unused suppressions (safe to delete)", ""]
         lines += [f"- `{md(s.label)}`: {md(s.reason)}" for s in t.unused]
         lines.append("")
 

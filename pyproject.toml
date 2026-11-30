@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scan-triage-bot"
-version = "0.1.0"
+version = "1.0.0"
 description = "Merge ZAP, Trivy and SARIF security reports into one deduplicated, ranked, explainable list."
 readme = "README.md"
 license = { text = "MIT" }

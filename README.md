@@ -90,7 +90,7 @@ scan-triage reports/ --format json -o triage.json
 
 ```yaml
 - name: Triage security scans
-  uses: Kurtis-H/scan-triage-bot@c91c263c9c944587db1b254873b7b11fe8e695a3 # main
+  uses: Kurtis-H/scan-triage-bot@v1 # or pin the v1.0.0 commit SHA, as this repo's own workflows do
   with:
     reports: reports/zap.json reports/trivy.json reports/semgrep.sarif
     suppressions: triage-suppressions.toml

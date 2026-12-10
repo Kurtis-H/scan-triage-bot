@@ -27,7 +27,7 @@ jobs:
       - name: Type check (mypy)
         run: mypy --ignore-missing-imports src
       - name: Tests with coverage (fails under 80%)
-        run: pytest -q --cov=scan_triage --cov-report=term-missing --cov-fail-under=80
+        run: pytest -q --cov=scan_triage --cov-report=term-missing --cov-fail-under=80 --junitxml=reports/junit.xml
       - name: Dependency vulnerability audit
         run: pip-audit --skip-editable
       # People run action.yml in their own workflows, so every action it uses
@@ -38,6 +38,12 @@ jobs:
           if grep -nE 'uses: [^.][^@]*@[^ ]*$|uses: [^.][^@]*@v[0-9]' action.yml | grep -vE '@[0-9a-f]{40}( |$)'; then
             echo "Pin these to a full commit SHA"; exit 1
           fi
+      - name: Report results to the quality dashboard
+        if: always()
+        uses: Kurtis-H/quality-dashboard/report@6a1ab0046ad94806e493b26bade083f79aee2797 # main
+        with:
+          results: |
+            junit Unit tests: reports/junit.xml
 
   # Dogfooding: run the Action on the sample reports so the README demo stays real.
   demo:
